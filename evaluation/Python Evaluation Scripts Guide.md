@@ -58,14 +58,11 @@ create yourself that points to a blocked site; DNR checks every step of a
 redirect chain, so it should be blocked.
 
 **2. Performance.**
-- Part A: report mean and median load time with and without the extension,
-  and the Welch t-test p-value.
-- Part B: report mean and maximum time to the warning screen.
-- Part C: before running it, check the current limit on "unsafe" dynamic rules
-  in the declarativeNetRequest docs (redirect rules count as unsafe). If each
-  custom site is its own rule, that limit caps custom sites, which conflicts
-  with the proposal's "no limit" goal. Putting all custom sites in one rule,
-  the same way categories work, avoids it. Part C shows which design holds up.
+Part A: report mean and median load time with and without the extension, and the Welch t-test p-value.
+Part B: report mean and maximum time to the warning screen.
+Part C: before running it, check the current limit on "unsafe" dynamic rules in the declarativeNetRequest docs (redirect rules count as unsafe). If each
+custom site is its own rule, that limit caps custom sites, which conflicts with the proposal's "no limit" goal. Putting all custom sites in one rule,
+the same way categories work, avoids it. Part C shows which design holds up.
 
 **3. Feature correctness.** These call your real JavaScript through
 `session.call_module(...)`, so a passing test means the extension's own code
