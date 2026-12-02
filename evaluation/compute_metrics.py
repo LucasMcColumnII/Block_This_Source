@@ -1,8 +1,8 @@
 """
-Detection accuracy for BlockThisSource! (research question 2): Add question here.
+Detection accuracy: Can each list flag the right amount of sites blocked?
 
-Input:  a labeled CSV (url, true_category) and the extension's category lists.
-Output: precision, recall, and false-positive rate per category and overall.
+This program aims to open the labeled CSVs and refer to the category lists ("Social media", "Adult content", "Gambling" and "Video Games"). 
+The goal is to measure the precision, recall and false positive rate for each category and provide an overall estimation.
 
 The following command(s) will provide the list of given metrics:  
 python compute_metrics.py labeled_urls_short_list.csv ../lists
