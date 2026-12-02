@@ -8,7 +8,7 @@ based on category, with schedules, daily limits, Strict Mode, and a warning scre
 1. Visit https://github.com/LucasMcColumnII/Block_This_Source.git, and download ZIP file by clicking on the "<>Code" dropdown button
 2. Extract the ZIP file
 3. Enter `chrome://extensions` on the Chrome adjustment browser (Brave, Chrome, Opera, etc.), and turn on Developer Mode
-4. Once Developer Mode is on, click Load unpacked → choose subdirectory Block_This_Source-main from inside the main folder Block_This_Source-main.
+4. Once Developer Mode is on, click Load unpacked → choose subdirectory Block_This_Source-main from inside of the main folder Block_This_Source-main.
 5. Finally, click the toolbar icon for the popup; "Open dashboard" opens the full settings window.
 
 WARNING: Until Step 3 is completed, the UI will display but it doesn't save the information.
