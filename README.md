@@ -14,7 +14,7 @@ based on category, with schedules, daily limits, Strict Mode, and a warning scre
 WARNING: Until Step 3 is completed, the UI will display but it doesn't save the information.
 
 
-## Architectural Design of this Chrome MV3 Extension
+## Architectural Design of the Chrome MV3 Extension
 
 ```
 popup / dashboard ──saveSettings()──▶ chrome.storage ──onChanged──▶ service worker
