@@ -1,10 +1,10 @@
 """
 Evaluation: Performance
 
-Questions:
-  A. Does the extension slow down normal (non-blocked) browsing?
-  B. How fast does a blocked site reach the warning screen?
-  C. How long does rebuilding rules take as the blocklist grows?
+Questions to Consider:
+A. Does the extension slow down normal (non-blocked) browsing?
+B. How fast does a blocked site reach the warning screen?
+C. How long does rebuilding rules take as the blocklist grows?
 
 Output: results/perf_*.csv and charts
 """
