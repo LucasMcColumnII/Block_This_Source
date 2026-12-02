@@ -22,8 +22,7 @@ pip install -r requirements.txt
 python -m playwright install chromium
 ```
 
-Always run scripts from inside the `evaluation` folder. The harness uses
-Playwright's own Chromium, not your installed Chrome, because recent Chrome
+Always run scripts from inside the `evaluation` folder. The harness uses Playwright's own Chromium, not your installed Chrome, because recent Chrome
 versions refuse to load unpacked extensions from the command line.
 
 
