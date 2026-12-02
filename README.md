@@ -16,6 +16,8 @@ WARNING: Until Step 3 is completed, the UI will display but it doesn't save the 
 
 ## Architectural Design of the Chrome MV3 Extension
 
+[!Logo](BlockThisSource_Architecture.png)
+
 ```
 popup / dashboard ──saveSettings()──▶ chrome.storage ──onChanged──▶ service worker
                                                                         │
