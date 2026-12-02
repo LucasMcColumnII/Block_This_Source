@@ -3,13 +3,13 @@
 Five Python evaluations that measure the extension itself, with no study
 participants needed. They replace the small usability test.
 
-| Script | Measures | Proposal outcome | Needs walkthrough steps | Runs today? |
+| Script | Measures | Proposal outcome |
 |---|---|---|---|---|
-| `Bypass_resistance.py` | Block rate across URL variants; false positives | O1 (functional blocker), security | 1–4 | No |
-| `Performance.py` | Browsing slowdown, redirect speed, rule rebuild time | O5 (functionality) | 1–4 | No |
-| `Feature_correctness.py` | Schedules, Strict Mode, time tracking, daily limits | O3 (custom controls) | 6, 7 (8 for live tests) | No |
-| `Accessibility.py` | WCAG violations on every screen, light and dark | O5 (accessibility) | none | **Yes** |
-| `List_coverage.py` | Share of popular category sites the lists cover | O1, RQ2 support | none | **Yes** |
+| `Bypass_resistance.py` | Block rate across URL variants; false positives | O1 (functional blocker), security |
+| `Performance.py` | Browsing slowdown, redirect speed, rule rebuild time | O5 (functionality) |
+| `Feature_correctness.py` | Schedules, Strict Mode, time tracking, daily limits | O3 (custom controls) |
+| `Accessibility.py` | WCAG violations on every screen, light and dark | O5 (accessibility) |
+| `List_coverage.py` | Share of popular category sites the lists cover | O1, RQ2 support |
 
 The older `compute_metrics.py` (precision, recall, false-positive rate on your
 labeled URL set) is still your main detection-accuracy result, and
