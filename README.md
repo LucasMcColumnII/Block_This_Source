@@ -17,15 +17,3 @@ WARNING: Until Step 3 is completed, the UI will display but it doesn't save the 
 ## Architectural Design of the Chrome MV3 Extension
 
 ![alt text](BlockThisSource_Architecture.png)
-
-```
-popup / dashboard ──saveSettings()──▶ chrome.storage ──onChanged──▶ service worker
-                                                                        │
-                                                            rebuildAllRules()
-                                                                        ▼
-user opens a blocked site ──▶ declarativeNetRequest ──redirect──▶ blocked.html
-                                                                        │
-                                                                 logAttempt()
-                                                                        ▼
-                                        Overview page / CSV export ──▶ Python
-```
