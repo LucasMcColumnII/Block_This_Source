@@ -1,7 +1,6 @@
 # BlockThisSource! ~ How to execute the evaluation tests
 
-Five Python evaluations that measure the extension itself, with no study
-participants needed. They replace the small usability test.
+There are five Python evaluations that measure the extension itself, with no study participants needed. They replace the small usability test.
 
 | Script | Measures | Proposal outcome |
 |---|---|---|---|---|
@@ -11,10 +10,7 @@ participants needed. They replace the small usability test.
 | `Accessibility.py` | WCAG violations on every screen, light and dark | O5 (accessibility) |
 | `List_coverage.py` | Share of popular category sites the lists cover | O1, RQ2 support |
 
-The older `compute_metrics.py` (precision, recall, false-positive rate on your
-labeled URL set) is still your main detection-accuracy result, and
-`analyze_logs.py` can analyze your own attempt logs if you do the optional
-one-person self-study.
+`compute_metrics.py` (precision, recall, false-positive rate on your labeled URL set) is regarded as the main detection-accuracy result
 
 ## How to Setup the Python Evaluation Scripts
 
