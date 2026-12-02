@@ -1,4 +1,4 @@
-# BlockThisSource! evaluation guide
+# BlockThisSource! ~ How to execute the evaluation tests
 
 Five Python evaluations that measure the extension itself, with no study
 participants needed. They replace the small usability test.
