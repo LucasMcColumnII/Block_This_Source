@@ -32,8 +32,8 @@ python Bypass_resistance.py   #Calculates block rate by type of variant, and pro
 
 compute_metrics.py
 ```
-python compute_metrics.py labeled_urls_short_list.csv ../lists   # To compute metrics given from a small set of urls
-python compute_metrics.py labeled_urls_long_list.csv ../lists   # To compute metrics from a larger set of urls (217 to be exact; 140 are vulnerable and 77 are safe)
+python compute_metrics.py labeled_urls_short_list.csv ../lists   # Optional: To compute metrics given from a small set of urls
+python compute_metrics.py labeled_urls_long_list.csv ../lists   # Widely used for project, to compute metrics from a larger set of urls (217 to be exact; 140 are vulnerable and 77 are safe)
 ```
 
 Feature_correctness.py
