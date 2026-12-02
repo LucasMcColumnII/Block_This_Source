@@ -1,15 +1,9 @@
 """
-Evaluation 3: Feature correctness
+Evaluation: Feature correctness
 
 Question to Answer: does each feature behave exactly as designed?
 
-Parts (run any subset):
-  schedules  -> isWithinWindow() against data/schedule_cases.csv      (needs Step 6)
-  strict     -> isChangeAllowed() against the cases below             (needs Step 7)
-  tracking   -> time-tracking accuracy in a real browser, ~6 minutes  (needs Steps 1-8)
-  limit      -> a 1-minute daily limit actually blocks, ~2 minutes    (needs Steps 1-8)
-
-Run:    python 3_feature_correctness.py schedules strict
+Command to execute: python Feature_correctness.py schedules strict
 Output: results/features_*.csv
 
 Metrics: pass rate per feature; for tracking, absolute and percent error.

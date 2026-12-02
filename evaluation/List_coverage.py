@@ -14,11 +14,8 @@ Approach
     extension's list would block, for K = 25, 100, 500.
 
 Needs: nothing extra (reads lists/*.json directly). Runs today.
-Run:    python 5_list_coverage.py
+Command to execute: python List_coverage.py
 Output: results/coverage_*.csv, results/coverage_top100.png
-
-Cite in the report: the Tranco list (Le Pochat et al., NDSS 2019) with the
-list ID/date you downloaded, and the StevenBlack/hosts repository.
 """
 
 import io
