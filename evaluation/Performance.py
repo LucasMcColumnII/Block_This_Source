@@ -6,7 +6,6 @@ A. Does the extension slow down normal (non-blocked) browsing?
 B. How fast does a blocked site reach the warning screen?
 C. How long does rebuilding rules take as the blocklist grows?
 
-Output: results/perf_*.csv and charts
 """
 import sys
 import time
@@ -20,8 +19,7 @@ REPEATS = 5
 
 def page_load_ms(page, url):
     """
-    FIX (For Part A): load url and return the page load time in milliseconds,
-    or None if it failed.
+    (For Part A): load url and return the page load time in milliseconds, or None if it failed.
     """
     try:
         page.goto(url, wait_until="load", timeout=30_000)
@@ -53,16 +51,6 @@ def part_a_overhead():
                     print(f"{rows[-1]['condition']:15} {url} {ms}")
     df = pd.DataFrame(rows).dropna()
     save_csv(df, "perf_overhead")
-
-    # FIX 1: compare the two conditions.
-    #   1. Print mean and median ms for each condition
-    #      (df.groupby("condition")["ms"].agg(["mean", "median", "std", "count"])).
-    #   2. Run Welch's t-test: stats.ttest_ind(a, b, equal_var=False)
-    #      where a and b are the ms values for each condition.
-    #   3. Report the difference in means and the p-value. p >= 0.05 means no
-    #      statistically significant slowdown was detected.
-    #   4. Optional: a paired comparison per site (mean per site, then
-    #      stats.ttest_rel) controls for some sites simply being slower.
     
     summary = df.groupby("condition")["ms"].agg(["mean", "median", "std", "count"]).round(1)
     print_table(summary.reset_index(), "Mean & Median from Each Condition")
@@ -87,12 +75,6 @@ def part_b_redirect_latency():
         ))
         session.wait_for_rules(expect_at_least=4)
 
-        # FIX 2: for each URL, REPEATS times:
-        #   - open a new page, start a timer, page.goto(url, wait_until="load")
-        #   - stop the timer, confirm session.is_blocked(page) is True
-        #   - append {"url", "run", "ms", "blocked"} to rows, close the page
-        # Then print mean / median / max ms. This is the delay between the user
-        # asking for a blocked site and seeing the warning screen.
 
         for url in blocked_urls:
             for i in range(REPEATS):
@@ -118,13 +100,10 @@ def part_b_redirect_latency():
 
 def part_c_rule_rebuild():
     """
-    How long from saving settings to the rules being active, as the number of
-    custom sites grows. Uses fake .test domains, so nothing is visited.
+    How long from saving settings to the rules being active, as the number of custom sites grows. Uses fake .test domains, so nothing is visited.
 
-    Check the declarativeNetRequest docs for the current limit on "unsafe"
-    dynamic rules (redirect rules count as unsafe). If each custom site is its
-    own rule, that limit caps how many custom sites the extension can hold,
-    which matters for the proposal's "no limit" goal. Grouping all custom sites
+    Check the declarativeNetRequest docs for the current limit on "unsafe" dynamic rules (redirect rules count as unsafe). If each custom site is its
+    own rule, that limit caps how many custom sites the extension can hold, which matters for the proposal's "no limit" goal. Grouping all custom sites
     into one rule is a design fix worth testing here.
     """
     sizes = [10, 100, 500, 1000, 2500, 4000, 5000, 6000]
@@ -133,14 +112,6 @@ def part_c_rule_rebuild():
         for n in sizes:
             sites = [{"domain": f"site{i:05d}.test", "enabled": True} for i in range(n)]
 
-            # FIX 3:
-            #   1. session.clear_storage(), then wait until session.dynamic_rules() is empty
-            #   2. start a timer, session.set_settings(settings_with(customSites=sites))
-            #   3. wait for the rules: how many do you expect for n sites with your
-            #      design? (one per site: n; one grouped rule: 1)
-            #      seconds = session.wait_for_rules(expect_at_least=...)
-            #   4. append {"custom_sites": n, "rules": len(session.dynamic_rules()), "seconds": seconds}
-            #   5. If a size fails (rule limit reached), record the error instead and continue.
 
             session.clear_storage()
             time_deadline = time.perf_counter() + 10

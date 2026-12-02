@@ -1,9 +1,7 @@
 """
-Blocking effectiveness and bypass resistance
+Bypass resistance and Blocking effectiveness
 
 Question: when a user tries different versions of a blocked URL, how often does BlockThisSource! still block it? And does it wrongly block safe sites?
-
-Output: results/bypass_*.csv, results/bypass_block_rate.png
 
 Metrics
   - Block rate per variant type (share of should-block URLs that were blocked)
@@ -16,7 +14,7 @@ import pandas as pd
 from common.harness import launch, settings_with, DATA_DIR
 from common.report import save_csv, bar_chart, print_table
 
-# The configuration under test (for example): four categories on, plus reddit.com as a custom site.
+# The configuration under test (for example): four categories on, plus reddit.com, which is considered as a custom site.
 
 TEST_SETTINGS = settings_with(
     categories={
@@ -32,15 +30,7 @@ TEST_SETTINGS = settings_with(
 def visit(session, page, url):
 
     """
-    Open one URL and report what happened.
-
-    FIX 1: return a dict with:
-        "blocked":    True if the page ended on the warning screen
-                      (hint: session.is_blocked(page))
-        "seconds":    how long the navigation took
-                      (hint: time.perf_counter() before and after)
-        "final_url":  page.url after navigating
-        "error":      "" or a short error message
+    Objective: To open one URL and report what happened during that session.
     """
 
     errormessage = ""

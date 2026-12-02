@@ -4,12 +4,8 @@ Evaluation: Feature correctness
 Question to Answer: does each feature behave exactly as designed?
 
 Command to execute: python Feature_correctness.py schedules strict
-Output: results/features_*.csv
 
-Metrics: pass rate per feature; for tracking, absolute and percent error.
-
-These tests call YOUR extension functions directly (session.call_module), so
-they test the real code, not a Python copy of it.
+Metrics that will be gathered are the following: pass rate per feature; for tracking, absolute and percent error.
 """
 import sys
 import time
@@ -31,12 +27,6 @@ def run_schedule_cases(session):
             "days": [int(d) for d in str(c.days).split(";")],
             "start": c.start, "end": c.end, "targets": ["social"],
         }
-
-        # FIX 1:
-        #   actual = session.call_module("background/scheduler.js", "isWithinWindow", schedule, c.now)
-        #   (c.now is a string like "2026-10-10T02:00"; call_module turns it into a Date)
-        #   passed = (actual == c.expected_inside)
-        #   append {"case", "expected", "actual", "passed"} to rows
 
         expected = str(c.expected_inside).strip().lower() == "true"
 
@@ -95,16 +85,10 @@ def run_strict_cases(session):
     for description, fn, expected in STRICT_CASES:
         old, new = change(fn)
 
-        # FIX 2:
-        #   actual = session.call_module("background/strict-mode.js", "isChangeAllowed", old, new)
-        #   append {"case": description, "expected_allowed": expected, "actual": actual,
-        #           "passed": actual == expected}
 
         actual = session.call_module("background/strict-mode.js", "isChangeAllowed", old, new)
         rows.append({"case": description, "strict_mode": "on", "expected_allowed": expected, "actual": actual, "passed": actual == expected})
         pass
-    # Also worth adding: the same "loosening" changes with Strict Mode OFF
-    # (strictMode.active = False) should all be allowed.
 
     for description, fn, expected in STRICT_CASES:
         old, new = change(fn)
@@ -115,7 +99,7 @@ def run_strict_cases(session):
     return pd.DataFrame(rows)
 
 
-# ---------------------------------------------------------------- live browser tests
+# For performing live browser tests
 
 def _keep_source_active(session):
     session._ext_page().evaluate("() => chrome.idle.setDetectionInterval(600)")
@@ -127,20 +111,9 @@ def _site_usage_today(session):
 
 def run_tracking_accuracy(session, durations=(30, 60, 120, 180)):
     """
-    Keep a non-blocked site in the foreground for known durations and compare
-    with what the usage tracker recorded.
+    Goal: Keep a non-blocked site in the foreground for known durations and compare with what the usage tracker recorded.
 
-    FIX 3, for each duration d:
-      1. session.clear_storage(); set_settings(settings_with()) so nothing is blocked
-      2. open a page on a simple site (e.g. https://example.com/), bring_to_front()
-      3. time.sleep(d)
-      4. navigate the page to about:blank so the tracker credits the time
-      5. usage = session.get_storage().get("usage", {}) -> find today's entry
-         for example.com (the key format is from your storage.js)
-      6. record {"actual_s": d, "tracked_s": ..., "abs_error_s": ..., "pct_error": ...}
-
-    Run this one with launch(headless=False): in headless mode the window never
-    has real focus, which can confuse focus-based tracking.
+    This should be executed with launch(headless=False): in headless mode the window never has real focus, which can confuse focus-based tracking.
     """
 
     rows = []
@@ -179,12 +152,7 @@ def run_tracking_accuracy(session, durations=(30, 60, 120, 180)):
 
 def run_limit_test(session):
     """
-    FIX 4:
-      1. settings with timeLimits=[{"target": "example.com", "minutesPerDay": 1}]
-      2. open https://example.com/, keep it in front for ~75 seconds
-      3. reload the page
-      4. passed = session.is_blocked(page), and the warning URL contains r=limit
-    Return a one-row DataFrame.
+    
     """
 
     session.clear_storage()

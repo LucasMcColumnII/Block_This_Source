@@ -1,21 +1,10 @@
 """
 Evaluation 5: Category list coverage
 
-Question: of the most popular websites in each category, what share do the
-extension's category lists actually cover?
+Question: of the most popular websites in each category, what share do the extension's category lists actually cover?
 
-Approach
-  - Reference lists (what "belongs" in a category):
-      social, gambling, adult -> StevenBlack/hosts category lists (downloaded)
-      games                   -> data/games_reference.csv (hand-built; extend it
-                                 and describe how you chose sites in the report)
-  - Popularity: the Tranco list (research-grade ranking of the top 1M sites).
-  - Metric: coverage@K = share of the K most popular reference sites that the
-    extension's list would block, for K = 25, 100, 500.
-
-Needs: nothing extra (reads lists/*.json directly). Runs today.
 Command to execute: python List_coverage.py
-Output: results/coverage_*.csv, results/coverage_top100.png
+
 """
 
 import io
@@ -32,6 +21,8 @@ CACHE = DATA_DIR / "cache"
 CACHE.mkdir(exist_ok=True)
 
 TRANCO_URL = "https://tranco-list.eu/top-1m.csv.zip"
+
+# Utilized for gathering data regarding hosts for social media, gambling and adult-themed content
 STEVENBLACK = {
     "social": "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/social-only/hosts",
     "gambling": "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/gambling-only/hosts",
@@ -40,7 +31,7 @@ STEVENBLACK = {
 K_VALUES = [25, 100, 500]
 
 
-# ---------------------------------------------------------------- loading (complete)
+# When the loading process is status: complete
 
 def download(url, filename):
     path = CACHE / filename
@@ -78,8 +69,6 @@ def load_reference(category):
     return load_hosts(STEVENBLACK[category], category)
 
 
-# ---------------------------------------------------------------- your part
-
 def is_covered(domain, blocklist):
 
     """
@@ -87,12 +76,6 @@ def is_covered(domain, blocklist):
 
     Must match how declarativeNetRequest's requestDomains works: a list entry
     blocks that exact domain AND every subdomain of it.
-        is_covered("m.facebook.com", {"facebook.com"})  -> True
-        is_covered("facebook.com", {"m.facebook.com"})  -> False
-        is_covered("notfacebook.com", {"facebook.com"}) -> False   (careful!)
-
-    Hint: check the domain itself, then each parent: for "a.b.c.com" check
-    "a.b.c.com", "b.c.com", "c.com".
     """
 
     website_sections = domain.lower().split(".")
@@ -101,32 +84,24 @@ def is_covered(domain, blocklist):
         if web_candidate in blocklist:
             return True
     return False
-    #raise NotImplementedError
 
 
 def popular_reference(reference, tranco):
 
     """
-    FIX 2: the reference domains that appear in the Tranco list, sorted by
-    popularity (lowest rank number first). Return a DataFrame [rank, domain].
-
-    Hint: tranco[tranco["domain"].isin(reference)].sort_values("rank")
-    Note: Tranco lists mostly registrable domains (facebook.com, not
-    m.facebook.com), so some reference entries won't match. That's fine; say
-    so in the method description.
+    FIX #2: the reference domains that appear in the Tranco list, sorted by popularity (lowest rank number first). Return a DataFrame [rank, domain].
     """
 
     ref = tranco[tranco["domain"].isin(reference)].sort_values("rank")
     # not needed: df = pd.DataFrame(ref)
     return ref[["rank", "domain"]].reset_index(drop=True)
-    #raise NotImplementedError
+    
 
 
 def coverage_at_k(ranked, blocklist, k):
 
     """
-    FIX 3: share of the top-k ranked reference domains that is_covered() says
-    are blocked. Return (coverage, n_used) where n_used = min(k, len(ranked)),
+    FIX 3: share of the top-k ranked reference domains that is_covered() says are blocked. Return (coverage, n_used) where n_used = min(k, len(ranked)),
     since a small reference list may have fewer than k popular sites.
     """
 
@@ -137,7 +112,6 @@ def coverage_at_k(ranked, blocklist, k):
 
     is_K_covered = sum(is_covered(b, blocklist) for b in the_pinnacle["domain"])
     return (is_K_covered / num_of_refs_used, num_of_refs_used)
-    #raise NotImplementedError
 
 
 def main():

@@ -17,8 +17,6 @@ import pandas as pd
 
 
 def load_lists(lists_dir: Path) -> dict[str, set[str]]:
-    # FIX 1: read every lists/*.json into {category: set_of_domains}.
-
     domain_source_list = {}
     for source_path in sorted(Path(lists_dir).glob("*.json")):
         domain_source_list[source_path.stem] = set(json.loads(source_path.read_text()))
@@ -32,10 +30,6 @@ def match_detected(host, web_domains):
     return any(".".join(host_parts[i:]) in web_domains for i in range(len(host_parts) - 1))
 
 def predict_category(url: str, lists: dict[str, set[str]]) -> str:
-    # FIX 2: mirror the extension's matching logic exactly:
-    # a domain rule also matches its subdomains (m.reddit.com -> reddit.com).
-    # Return the matched category, or "safe".
-
     obtain_host = urlparse(url).hostname.lower()
     for category in CATEGORIES:
         if category in lists and match_detected(obtain_host, lists[category]):
@@ -52,7 +46,7 @@ def compute_metrics(df: pd.DataFrame) -> pd.DataFrame:
     # FN: false negative
     # TN: true negative
 
-    # FIX 3: for each category, calculate the sum of TP / FP / FN / TN, then compute these metrics according to their equations
+    # For each category, calculate the sum of TP / FP / FN / TN, then compute these metrics according to their equations
     # Precision = TP / (TP + FP)
     # Recall = TP / (TP + FN)
     # FPR = FP / (FP + TN)

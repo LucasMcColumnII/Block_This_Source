@@ -30,7 +30,7 @@ THEMES = ["light", "dark"]
 def violations_to_rows(label, theme, axe_results):
 
     """
-    FIX 1: I turned one axe result into table of rows. The axe_results.response["violations"] is the list of dictionaries, 
+    I turned one axe result into table of rows. The axe_results.response["violations"] is the list of dictionaries, 
     where each entails of the id, impact, help and nodes. There should be a list of dictionaries returned for rows that contain
     violations; otherwise, an empty list will be returned, recording that the page had passed.
     """
@@ -66,7 +66,7 @@ def main():
     save_csv(details, "a11y_details")
     print_table(summary, "Violations per page")
 
-    # FIX 2: Here, I needed to summarize the report, which would mean that I would need to find the total amount of violations
+    # Here, I needed to summarize the report, which would mean that I would need to find the total amount of violations
     # made by impact; find out what rules had failed the most; create a bar chart considering accessibility violates by impact from the elements
     # used and make a share of page/theme combinations (that had zero violations)
 

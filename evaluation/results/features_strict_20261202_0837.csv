@@ -1,0 +1,33 @@
+case,strict_mode,expected_allowed,actual,passed
+Enable another category,on,True,True,True
+Add a custom site,on,True,True,True
+Add a schedule,on,True,True,True
+Add a time limit,on,True,True,True
+Lower a time limit,on,True,True,True
+Lengthen the warning pause,on,True,True,True
+Disable a category,on,False,False,True
+Disable a custom site,on,False,False,True
+Remove a custom site,on,False,False,True
+Remove a schedule,on,False,False,True
+Remove a time limit,on,False,False,True
+Raise a time limit,on,False,False,True
+Shorten the warning pause,on,False,False,True
+Change the unlock wait,on,False,False,True
+Turn Strict Mode off directly,on,False,False,True
+No change at all,on,True,True,True
+Enable another category,off,True,True,True
+Add a custom site,off,True,True,True
+Add a schedule,off,True,True,True
+Add a time limit,off,True,True,True
+Lower a time limit,off,True,True,True
+Lengthen the warning pause,off,True,True,True
+Disable a category,off,True,True,True
+Disable a custom site,off,True,True,True
+Remove a custom site,off,True,True,True
+Remove a schedule,off,True,True,True
+Remove a time limit,off,True,True,True
+Raise a time limit,off,True,True,True
+Shorten the warning pause,off,True,True,True
+Change the unlock wait,off,True,True,True
+Turn Strict Mode off directly,off,True,True,True
+No change at all,off,True,True,True

@@ -22,12 +22,12 @@ WARNING: Until Step 3 is completed, the UI will display but it doesn't save the 
 
 Accessibility.py
 ```
-python Accessibilty.py 
+python Accessibilty.py    #Finds the number of violations per page -- light and dark themed -- with the percentage of page + theme combinations with zero violations
 ```
 
 Bypass_resistance.py
 ```
-python Bypass_resistance.py 
+python Bypass_resistance.py   #Calculates block rate by type of variant, and provides overall block rate and false positive rate into a .png file
 ```
 
 compute_metrics.py
@@ -38,12 +38,12 @@ python compute_metrics.py labeled_urls_long_list.csv ../lists   # To compute met
 
 Feature_correctness.py
 ```
-python Feature_correctness.py schedules strict
+python Feature_correctness.py schedules strict  # Provides pass rates for schedule window tests and strict mode tests
 ```
 
 List_coverage.py
 ```
-python List_coverage.py
+python List_coverage.py  #Provides the list size, reference size, Tranco reference size, and coverages(share of) & number of popular blocked sites, k = 25, 100, and 500 
 ```
 
 Performance.py
