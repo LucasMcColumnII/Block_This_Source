@@ -24,13 +24,12 @@ const SECTIONS = {
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const state = { settings: null, listCounts: {} };
 
-// ---------- plumbing ----------
 
 async function update(mutate, message) {
   const next = structuredClone(state.settings);
   mutate(next);
   try {
-    await saveSettings(next); // your Strict Mode guard lives in saveSettings
+    await saveSettings(next); // Strict Mode guard lives in saveSettings
     state.settings = next;
     if (message) toast(message);
   } catch (err) {
