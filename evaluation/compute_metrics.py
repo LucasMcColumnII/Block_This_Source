@@ -4,8 +4,9 @@ Detection accuracy for BlockThisSource! (research question 2): Add question here
 Input:  a labeled CSV (url, true_category) and the extension's category lists.
 Output: precision, recall, and false-positive rate per category and overall.
 
-Once portions of the code have been completed, enter the following command:  
-python compute_metrics.py labeled_urls.csv ../lists
+The following command(s) will provide the list of given metrics:  
+python compute_metrics.py labeled_urls_short_list.csv ../lists
+python compute_metrics.py labeled_urls_long_list.csv ../lists
 """
 import sys
 import json
