@@ -48,7 +48,7 @@ python List_coverage.py
 
 Performance.py
 ```
-python Performance.py A # Calculating overhead rate
-python Performance.py B # Calculating redirect latency
-python Performance.py C # Testing for when the rule is rebuilt
+python Performance.py A   # Calculating overhead rate
+python Performance.py B   # Calculating redirect latency
+python Performance.py C   # Testing for when the rule is rebuilt
 ```
