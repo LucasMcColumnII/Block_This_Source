@@ -1,28 +1,16 @@
 """
-Evaluation 4: Accessibility audit (replaces part of the usability evaluation)
+Evaluation 4 involves performing an accessibility audit
 
-Question: do the popup, dashboard, and warning screen meet common
-accessibility rules (WCAG) in both light and dark mode?
-
-Needs: nothing extra. The interface is finished, so this runs today.
-Run:    python 4_accessibility.py
-Output: results/a11y_*.csv, results/a11y_by_impact.png
-
-Metrics: number of violations per page and theme, grouped by impact
-(critical, serious, moderate, minor), plus which rules failed.
-
-Uses axe-core (the engine behind many accessibility checkers) through the
-axe-playwright-python package. Automated checks find roughly a third to half
-of accessibility problems; say so in the report, and pair this with a
-keyboard-only walkthrough you do yourself.
+Area of Concentration: can the popup, dashboard, and warning screen meet common web content accessibility guidelines (WCAG) in both light and dark themes?
+The output of Accessibility.py will contain a .CSV file and a .png file in the results/ folder, providing the details and summary of the page/theme
+comparisons of violations occurred & columns explaining the rules which may have failed, impact (critical, serious, moderate, or minor), elements, and help 
+across the pages and themes.
 """
 import pandas as pd
 from axe_playwright_python.sync_playwright import Axe
 
 from common.harness import launch
 from common.report import save_csv, bar_chart, print_table
-
-# (label, path, viewport width, viewport height)
 
 PAGES = [
     ("Popup", "pages/popup.html", 340, 600),
@@ -42,17 +30,9 @@ THEMES = ["light", "dark"]
 def violations_to_rows(label, theme, axe_results):
 
     """
-    FIX 1: turn one axe result into table rows.
-
-    axe_results.response["violations"] is a list of dicts. Each has:
-        "id"      rule name, e.g. "color-contrast"
-        "impact"  "critical" | "serious" | "moderate" | "minor"
-        "help"    one-line description
-        "nodes"   list of elements that failed (use len(...) for a count)
-
-    Return a list of dicts: {"page": label, "theme": theme, "rule": ...,
-    "impact": ..., "elements": ..., "help": ...}. Return an empty list if there
-    are no violations (a good result, but still record that the page passed).
+    FIX 1: I turned one axe result into table of rows. The axe_results.response["violations"] is the list of dictionaries, 
+    where each entails of the id, impact, help and nodes. There should be a list of dictionaries returned for rows that contain
+    violations; otherwise, an empty list will be returned, recording that the page had passed.
     """
 
     app_block_violation_rows = []
@@ -61,7 +41,6 @@ def violations_to_rows(label, theme, axe_results):
                                          "rule": a["id"], "impact": a.get("impact"),
                                          "elements": len(a["nodes"]), "help": a["help"]})
     return app_block_violation_rows
-    #raise NotImplementedError
 
 
 def main():
@@ -73,7 +52,7 @@ def main():
                 page = session.new_page(w, h)
                 page.emulate_media(color_scheme=theme)
                 page.goto(session.ext_url(path))
-                page.wait_for_timeout(800)  # let the page render its content
+                page.wait_for_timeout(800)  # Here, I'll let the page render the content
                 result = axe.run(page)
                 found = violations_to_rows(label, theme, result)
                 rows.extend(found)
@@ -87,11 +66,9 @@ def main():
     save_csv(details, "a11y_details")
     print_table(summary, "Violations per page")
 
-    # FIX 2: summarize for the report:
-    #   - total violations by impact (details.groupby("impact")["elements"].sum())
-    #   - which rules failed most often
-    #   - bar_chart(<by impact series>, "Accessibility violations by impact", "Elements", "a11y_by_impact")
-    #   - share of page/theme combinations with zero violations
+    # FIX 2: Here, I needed to summarize the report, which would mean that I would need to find the total amount of violations
+    # made by impact; find out what rules had failed the most; create a bar chart considering accessibility violates by impact from the elements
+    # used and make a share of page/theme combinations (that had zero violations)
 
     organized_dist_share = (summary["violations"] == 0).mean() #Trying to find values that share True
     print(f"Combination of Page and theme with zero violations: {organized_dist_share:.0%}")
