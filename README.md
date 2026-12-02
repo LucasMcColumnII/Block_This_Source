@@ -1,4 +1,4 @@
-# BlockThisSource!
+# BlockThisSource!: Extension Program as a Potential Solution for Restoring Focus & Concentration in a Digital Setting
 
 BlockThisSource! is a Chrome (Manifest V3) extension aimed to block distracting and harmful websites
 based on category, with schedules, daily limits, Strict Mode, and a warning screen that logs every attempt for evaluation.
