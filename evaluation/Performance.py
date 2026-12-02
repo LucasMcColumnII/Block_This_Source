@@ -18,7 +18,6 @@ from common.report import save_csv, bar_chart, print_table
 
 REPEATS = 5
 
-
 def page_load_ms(page, url):
     """
     FIX (For Part A): load url and return the page load time in milliseconds,
