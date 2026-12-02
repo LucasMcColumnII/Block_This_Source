@@ -20,6 +20,7 @@ from common.report import save_csv, bar_chart, print_table
 CACHE = DATA_DIR / "cache"
 CACHE.mkdir(exist_ok=True)
 
+# Tranco was utilized for the purpose of comparing my list to the most popular sites (needed to be blocked) inside of each category
 TRANCO_URL = "https://tranco-list.eu/top-1m.csv.zip"
 
 # Utilized for gathering data regarding hosts for social media, gambling and adult-themed content
@@ -89,7 +90,7 @@ def is_covered(domain, blocklist):
 def popular_reference(reference, tranco):
 
     """
-    FIX #2: the reference domains that appear in the Tranco list, sorted by popularity (lowest rank number first). Return a DataFrame [rank, domain].
+    Have the reference domains, that appear in the Tranco list, sorted by popularity (lowest rank number first).
     """
 
     ref = tranco[tranco["domain"].isin(reference)].sort_values("rank")
@@ -101,7 +102,7 @@ def popular_reference(reference, tranco):
 def coverage_at_k(ranked, blocklist, k):
 
     """
-    FIX 3: share of the top-k ranked reference domains that is_covered() says are blocked. Return (coverage, n_used) where n_used = min(k, len(ranked)),
+    Finding the share of the top-k ranked reference domains that is_covered() says are blocked. Return (coverage, n_used) where n_used = min(k, len(ranked)),
     since a small reference list may have fewer than k popular sites.
     """
 
