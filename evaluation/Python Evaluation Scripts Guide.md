@@ -16,22 +16,6 @@ labeled URL set) is still your main detection-accuracy result, and
 `analyze_logs.py` can analyze your own attempt logs if you do the optional
 one-person self-study.
 
-## How the files are split
-
-- **`common/harness.py` and `common/report.py` are complete.** They launch
-  Chromium with the extension loaded, set its settings, wait for its rules,
-  call your extension's JavaScript functions from Python, and save CSVs and
-  charts. You shouldn't need to edit them.
-- **`data/` holds the test cases**: URL variants, performance sites, schedule
-  cases, and a games reference list. Add rows freely; more cases make stronger
-  results.
-- **Each numbered script is set up and wired**, with the measurement core left
-  as `TODO`s. Each TODO says what to return and which function to use. They
-  mostly need loops, `try`/`except`, `time.perf_counter()`, and pandas
-  `groupby`/`mean`. In w3schools' Python tutorial that's Functions, Lists,
-  Dictionaries, For Loops, Try Except; in its Pandas tutorial, DataFrames and
-  Analyzing Data.
-
 ## How to Setup the Python Evaluation Scripts
 
 Execute the following commands, below, once
@@ -48,7 +32,7 @@ versions refuse to load unpacked extensions from the command line.
 
 ## Notes per script
 
-**1. Bypass resistance.** A failed page load is not a block. If your network
+**1. Bypass resistance:** A failed page load is not a block. If your network
 blocks a site, `visit()` should record the error and still check whether the
 warning screen appeared. Expect some variants to get through (web archives,
 translation proxies, alternate short domains like `redd.it` unless they're in
@@ -57,23 +41,23 @@ of the evaluation. To test URL shorteners, add a row with a short link you
 create yourself that points to a blocked site; DNR checks every step of a
 redirect chain, so it should be blocked.
 
-**2. Performance.**
+**2. Performance:**
 Part A reports mean and median load time with and without the extension, and the Welch t-test p-value.
 Part B reports mean and maximum time to the warning screen.
 Part C, before running it, will check the current limit on "unsafe" dynamic rules in the declarativeNetRequest docs (redirect rules count as unsafe). And, if each
 custom site is its own rule, that limit caps custom sites, which conflicts with the proposal's "no limit" goal. Putting all custom sites in one rule,
 the same way categories work, avoids it. Part C shows which design holds up.
 
-**3. Feature correctness.** These call your real JavaScript through
+**3. Feature correctness:** These call your real JavaScript through
 `session.call_module(...)`, so a passing test means the extension's own code
 is right. The Strict Mode cases follow the design doc (section 6.5); if you
 change a rule, update the case list to match.
 
-**4. Accessibility.** State in the report that automated tools catch only part
+**4. Accessibility:** State in the report that automated tools catch only part
 of accessibility problems, and add a short keyboard-only check you do yourself
 (Tab through every screen, confirm everything can be reached and operated).
 
-**5. List coverage.** Record the Tranco list ID and download date for your
+**5. List coverage:** Record the Tranco list ID and download date for your
 methods section. The games reference list is hand-made; extend it and explain
 how you chose the sites. `coverage_top_misses_*.csv` lists the most popular
 sites your lists miss, which is an easy way to improve the lists before
