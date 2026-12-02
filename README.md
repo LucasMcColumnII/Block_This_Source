@@ -17,3 +17,26 @@ WARNING: Until Step 3 is completed, the UI will display but it doesn't save the 
 ## Architectural Design of the Chrome MV3 Extension
 
 ![alt text](BlockThisSource_Architecture.png)
+
+## Commands to Enter when performing evaluations from Python scripts
+
+Accessibility.py
+python Accessibilty.py 
+
+Bypass_resistance.py
+python Bypass_resistance.py 
+
+compute_metrics.py
+python compute_metrics.py labeled_urls_short_list.csv ../lists # To compute metrics given from a small set of urls
+python compute_metrics.py labeled_urls_long_list.csv ../lists # To compute metrics from a larger set of urls (217 to be exact; 140 are vulnerable and 77 are safe)
+
+Feature_correctness.py
+python Feature_correctness.py schedules strict
+
+List_coverage.py
+python List_coverage.py
+
+Performance.py
+python Performance.py A # Calculating overhead rate
+python Performance.py B # Calculating redirect latency
+python Performance.py C # Testing for when the rule is rebuilt
