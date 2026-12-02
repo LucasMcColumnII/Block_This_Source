@@ -1,5 +1,5 @@
 """
-Evaluation 4 involves performing an accessibility audit
+Evaluation: Performing an accessibility audit
 
 Area of Concentration: can the popup, dashboard, and warning screen meet common web content accessibility guidelines (WCAG) in both light and dark themes?
 The output of Accessibility.py will contain a .CSV file and a .png file in the results/ folder, providing the details and summary of the page/theme

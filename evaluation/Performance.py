@@ -1,19 +1,12 @@
 """
-Evaluation 2: Performance
+Evaluation: Performance
 
 Questions:
   A. Does the extension slow down normal (non-blocked) browsing?
   B. How fast does a blocked site reach the warning screen?
   C. How long does rebuilding rules take as the blocklist grows?
 
-Needs: walkthrough Steps 1-4 finished.
-Run:   python 2_performance.py            (all parts)
-       python 2_performance.py A          (one part)
 Output: results/perf_*.csv and charts
-
-Tip: close other heavy programs while measuring, and run it twice to check
-the numbers are stable. Network speed affects Part A, which is why each site
-is loaded several times and both conditions are compared on the same sites.
 """
 import sys
 import time
@@ -30,15 +23,6 @@ def page_load_ms(page, url):
     """
     FIX (For Part A): load url and return the page load time in milliseconds,
     or None if it failed.
-
-    Hints:
-      - page.goto(url, wait_until="load", timeout=30_000) inside try/except.
-      - The browser measures load time for you. After loading, run:
-            page.evaluate("() => { const n = performance.getEntriesByType('navigation')[0];"
-                          " return n.loadEventEnd - n.startTime; }")
-      - Use a fresh page per load, or the browser cache will make repeat loads
-        unrealistically fast. (Or call page.goto("about:blank") in between and
-        accept cached results for both conditions equally; say which in the report.)
     """
     try:
         page.goto(url, wait_until="load", timeout=30_000)

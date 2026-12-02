@@ -65,7 +65,6 @@ def visit(session, page, url):
         "final_url": page.url,
         "error": errormessage,
     }
-    #raise NotImplementedError
 
 
 def summarize(df):
@@ -90,7 +89,6 @@ def summarize(df):
     false_pos_rate = controls["blocked"].mean()
 
     return by_type, resulting_block_rate, false_pos_rate
-    #raise NotImplementedError
 
 
 def main():

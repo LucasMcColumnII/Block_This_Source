@@ -1,5 +1,5 @@
 """
-Detection accuracy: Can each list flag the right amount of sites blocked?
+Evaluation: Detection accuracy - Can each list flag the right amount of sites blocked?
 
 This program aims to open the labeled CSVs and refer to the category lists ("Social media", "Adult content", "Gambling" and "Video Games"). 
 The goal is to measure the precision, recall and false positive rate for each category and provide an overall estimation.
