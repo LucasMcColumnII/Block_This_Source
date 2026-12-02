@@ -89,7 +89,7 @@ def compute_metrics(df: pd.DataFrame) -> pd.DataFrame:
 
 if __name__ == "__main__":
     # To maintain the metrics data, the ideal thing was to do the following: 
-    # parse args, load CSV, add a "predicted" column, and print/save results
+    # parse the args, load CSV, add a "predicted" column, and print/save results
     df = pd.read_csv(sys.argv[1])
     source_list = load_lists(Path(sys.argv[2]))
     df["predicted"] = [predict_category(u, source_list) for u in df["url"]]
