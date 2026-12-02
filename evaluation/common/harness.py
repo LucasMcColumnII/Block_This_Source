@@ -1,8 +1,6 @@
 """
 Shared test harness: launches Chromium with BlockThisSource! loaded and gives
 you helpers to configure it. Every evaluation script imports from here.
-
-This file is complete. You shouldn't need to change it.
 """
 import time
 from contextlib import contextmanager
@@ -21,9 +19,7 @@ RESULTS_DIR.mkdir(exist_ok=True)
 def launch(with_extension=True, headless=True):
     """
     Opens a fresh browser profile. Yields a Session.
-
-    Uses Playwright's bundled Chromium: recent Google Chrome builds no longer
-    accept --load-extension, but Playwright's Chromium does.
+    Uses Playwright's bundled Chromium: recent Google Chrome builds no longer accept --load-extension, but Playwright's Chromium does.
     Extensions need the "new" headless mode, which channel="chromium" gives you.
     """
     args = []
@@ -64,7 +60,7 @@ class Session:
         """True if the page ended up on the warning screen."""
         return page.url.startswith(self.ext_url("pages/blocked.html"))
 
-    # ---------- storage & rules ----------
+    # ---------- Storage & Rules ----------
     # These run on a hidden extension page rather than in the service worker,
     # because the worker can be asleep or restarting between calls.
 
@@ -103,17 +99,15 @@ class Session:
             f"No dynamic rules after {timeout_s}s. Is rebuildAllRules() implemented "
             "and called from the storage.onChanged listener?")
 
-    # ---------- calling your extension's functions directly ----------
+    # ---------- Calling on the extension's functions directly ----------
 
     def call_module(self, module_path, function_name, *args):
         """
         Runs one exported function from your extension code and returns its result.
         Example: session.call_module("background/scheduler.js", "isWithinWindow", schedule, "2026-10-09T02:00")
 
-        How it works: service workers can't use dynamic import(), so this
-        imports the module on an extension page instead. Strings that look like
-        dates ("2026-10-09T02:00") are passed through unchanged; convert them
-        with new Date(...) inside your function, or pass Date-compatible values.
+        How it works: service workers can't use dynamic import(), so this imports the module on an extension page instead. Strings that look like
+        dates ("2026-10-09T02:00") are passed through unchanged; convert them with new Date(...) inside your function, or pass Date-compatible values.
         """
         return self._ext_page().evaluate(
             """async ([path, name, args]) => {
@@ -127,9 +121,7 @@ class Session:
 
 def settings_with(**overrides):
     """
-    A clean settings object (matches DEFAULT_SETTINGS in shared/storage.js)
-    with your changes applied. Example:
-        settings_with(categories={"social": {"enabled": True}})
+    A clean settings object (matches DEFAULT_SETTINGS in shared/storage.js) with your changes applied. Example: settings_with(categories={"social": {"enabled": True}})
     """
     base = {
         "categories": {c: {"enabled": False} for c in ["social", "adult", "gambling", "games"]},
