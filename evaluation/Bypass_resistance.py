@@ -1,11 +1,8 @@
 """
-Evaluation 1: Blocking effectiveness and bypass resistance
+Blocking effectiveness and bypass resistance
 
-Question: when a user tries different versions of a blocked URL, how often
-does BlockThisSource! still block it? And does it wrongly block safe sites?
+Question: when a user tries different versions of a blocked URL, how often does BlockThisSource! still block it? And does it wrongly block safe sites?
 
-Needs: walkthrough Steps 1-4 (storage + blocking rules) finished.
-Run:   python 1_bypass_resistance.py
 Output: results/bypass_*.csv, results/bypass_block_rate.png
 
 Metrics
@@ -19,7 +16,7 @@ import pandas as pd
 from common.harness import launch, settings_with, DATA_DIR
 from common.report import save_csv, bar_chart, print_table
 
-# The configuration under test: four categories on, plus reddit.com as a custom site.
+# The configuration under test (for example): four categories on, plus reddit.com as a custom site.
 
 TEST_SETTINGS = settings_with(
     categories={
@@ -44,15 +41,6 @@ def visit(session, page, url):
                       (hint: time.perf_counter() before and after)
         "final_url":  page.url after navigating
         "error":      "" or a short error message
-
-    Hints:
-      - page.goto(url, wait_until="domcontentloaded", timeout=15_000)
-      - Wrap goto in try/except. A site that fails to load (offline, blocked by
-        your network, bad certificate) raises an error. That is NOT the same as
-        being blocked by the extension, so record the error and still check
-        session.is_blocked(page).
-      - Some variants (like the trailing dot) may produce a browser error page.
-        Keep whatever actually happened; that's a finding.
     """
 
     errormessage = ""
@@ -83,17 +71,11 @@ def visit(session, page, url):
 def summarize(df):
 
     """
-    FIX 2: compute the metrics from the results table.
+    Here, I computed the metrics from the results table.
 
     df has the CSV columns plus "blocked", "seconds", "final_url", "error".
 
-    Return three things:
-      1. by_type: a DataFrame with one row per variant_type (should-block rows
-         only, i.e. expected_blocked == True) and a "block_rate" column.
-         Hint: df[df.expected_blocked].groupby("variant_type")["blocked"].mean()
-      2. overall_block_rate: one number for all should-block rows.
-      3. false_positive_rate: share of expected_blocked == False rows that
-         were blocked anyway.
+    For summary, by type of intervention, overall_block_rate and false_positive_rate will be returned
     """
     
     df = df.copy()
