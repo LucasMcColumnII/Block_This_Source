@@ -1,0 +1,21 @@
+page,theme,violations
+Popup,light,0
+Dashboard: Overview,light,0
+Dashboard: Categories,light,0
+Dashboard: Blocked sites,light,0
+Dashboard: Schedules,light,0
+Dashboard: Daily limits,light,0
+Dashboard: Strict Mode,light,0
+Dashboard: Warning screen,light,0
+Dashboard: Your data,light,0
+Warning screen,light,0
+Popup,dark,0
+Dashboard: Overview,dark,0
+Dashboard: Categories,dark,0
+Dashboard: Blocked sites,dark,0
+Dashboard: Schedules,dark,0
+Dashboard: Daily limits,dark,0
+Dashboard: Strict Mode,dark,0
+Dashboard: Warning screen,dark,0
+Dashboard: Your data,dark,0
+Warning screen,dark,0

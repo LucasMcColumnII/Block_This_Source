@@ -1,0 +1,15 @@
+case,days,start,end,now,expected_inside
+Weekday window inside,1;2;3;4;5,09:00,17:00,2026-10-06T10:00,True
+Weekday window at start,1;2;3;4;5,09:00,17:00,2026-10-06T09:00,True
+Weekday window at end (exclusive),1;2;3;4;5,09:00,17:00,2026-10-06T17:00,False
+Weekday window before start,1;2;3;4;5,09:00,17:00,2026-10-06T08:59,False
+Weekday window on Saturday,1;2;3;4;5,09:00,17:00,2026-10-10T10:00,False
+Weekday window on Sunday,1;2;3;4;5,09:00,17:00,2026-10-11T10:00,False
+Overnight Friday late evening,5,22:00,06:00,2026-10-09T23:30,True
+Overnight early Saturday,5,22:00,06:00,2026-10-10T02:00,True
+Overnight Saturday at end (exclusive),5,22:00,06:00,2026-10-10T06:00,False
+Overnight early Friday (belongs to Thursday),5,22:00,06:00,2026-10-09T02:00,False
+Overnight Saturday late evening,5,22:00,06:00,2026-10-10T23:00,False
+Every day at midnight,0;1;2;3;4;5;6,00:00,23:59,2026-10-07T00:00,True
+Sunday-only window on Sunday,0,13:00,15:00,2026-10-11T14:00,True
+Sunday-only window on Monday,0,13:00,15:00,2026-10-12T14:00,False

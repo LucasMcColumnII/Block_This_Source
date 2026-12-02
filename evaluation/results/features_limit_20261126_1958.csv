@@ -1,0 +1,2 @@
+case,rule_after_session,tracked_s,blocked_after_reload,reason_is_limit,passed
+A 1 min limit on website: example.com,85.2,86,True,True,True

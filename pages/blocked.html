@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blocked by BlockThisSource!</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="blocked.css" />
+</head>
+<body>
+  <main class="pause">
+    <div class="ring" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <circle class="track" cx="60" cy="60" r="54" />
+        <circle id="ring-progress" class="progress" cx="60" cy="60" r="54" />
+      </svg>
+      <span id="ring-count"></span>
+    </div>
+
+    <h1 id="headline">This site is blocked</h1>
+    <p id="reason" class="reason"></p>
+    <p id="stats" class="stats"></p>
+    <p id="pause-text" class="sr-only" aria-live="polite"></p>
+
+    <div class="actions">
+      <button id="go-back" class="primary" disabled>Go back</button>
+      <button id="open-dashboard" class="link">Open dashboard</button>
+    </div>
+  </main>
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>

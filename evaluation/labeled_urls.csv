@@ -1,0 +1,218 @@
+url,true_category,case_type
+https://www.facebook.com/,social,listed
+https://www.instagram.com/,social,listed
+https://www.tiktok.com/,social,listed
+https://www.x.com/,social,listed
+https://www.twitter.com/,social,listed
+https://www.reddit.com/,social,listed
+https://www.snapchat.com/,social,listed
+https://www.youtube.com/,social,listed
+https://www.pinterest.com/,social,listed
+https://www.tumblr.com/,social,listed
+https://www.linkedin.com/,social,listed
+https://www.discord.com/,social,listed
+https://www.threads.net/,social,listed
+https://www.bsky.app/,social,listed
+https://www.vk.com/,social,listed
+https://www.weibo.com/,social,listed
+https://www.9gag.com/,social,listed
+https://www.imgur.com/,social,listed
+https://m.facebook.com/home.php,social,subdomain/path
+https://web.facebook.com/,social,subdomain/path
+https://old.reddit.com/r/all/,social,subdomain/path
+https://new.reddit.com/r/news/,social,subdomain/path
+https://m.youtube.com/watch?v=abc,social,subdomain/path
+https://music.youtube.com/,social,subdomain/path
+https://youtu.be/dQw4w9WgXcQ,social,subdomain/path
+https://vm.tiktok.com/ZM123/,social,subdomain/path
+https://www.instagram.com/explore/,social,subdomain/path
+https://mobile.twitter.com/home,social,subdomain/path
+https://redd.it/abc12,social,subdomain/path
+https://fb.com/groups/,social,subdomain/path
+https://ca.pinterest.com/ideas/,social,subdomain/path
+https://discord.gg/invite123,social,subdomain/path
+https://www.linkedin.com/feed/,social,subdomain/path
+https://messenger.com/t/1,social,subdomain/path
+https://telegram.org/,social,not listed
+https://whatsapp.com/,social,not listed
+https://clubhouse.com/,social,not listed
+https://nextdoor.com/,social,not listed
+https://truthsocial.com/,social,not listed
+https://gab.com/,social,not listed
+https://myspace.com/,social,not listed
+https://ok.ru/,social,not listed
+https://line.me/,social,not listed
+https://kick.com/,social,not listed
+https://www.draftkings.com/,gambling,listed
+https://www.fanduel.com/,gambling,listed
+https://www.betmgm.com/,gambling,listed
+https://www.stake.com/,gambling,listed
+https://www.bet365.com/,gambling,listed
+https://www.pokerstars.com/,gambling,listed
+https://www.ggpoker.com/,gambling,listed
+https://www.betrivers.com/,gambling,listed
+https://www.bovada.lv/,gambling,listed
+https://www.prizepicks.com/,gambling,listed
+https://www.underdogfantasy.com/,gambling,listed
+https://www.chumbacasino.com/,gambling,listed
+https://www.roobet.com/,gambling,listed
+https://www.betfair.com/,gambling,listed
+https://www.williamhill.com/,gambling,listed
+https://www.betway.com/,gambling,listed
+https://sportsbook.draftkings.com/leagues/football/nfl,gambling,subdomain/path
+https://casino.draftkings.com/,gambling,subdomain/path
+https://sportsbook.fanduel.com/,gambling,subdomain/path
+https://casino.fanduel.com/,gambling,subdomain/path
+https://sports.betmgm.com/en/sports,gambling,subdomain/path
+https://www.bet365.com/#/HO/,gambling,subdomain/path
+https://stake.us/casino,gambling,subdomain/path
+https://www.pokerstars.com/poker/,gambling,subdomain/path
+https://espnbet.com/sport/football,gambling,subdomain/path
+https://sportsbetting.ag/,gambling,not listed
+https://betus.com.pa/,gambling,not listed
+https://lottery.com/,gambling,not listed
+https://jackpocket.com/,gambling,not listed
+https://slotsandcasino.ag/,gambling,not listed
+https://ignitioncasino.eu/,gambling,not listed
+https://wildcasino.ag/,gambling,not listed
+https://fliff.com/,gambling,not listed
+https://sleeper.com/,gambling,not listed
+https://fanaticsbetting.com/,gambling,not listed
+https://www.roblox.com/,games,listed
+https://www.steampowered.com/,games,listed
+https://www.epicgames.com/,games,listed
+https://www.poki.com/,games,listed
+https://www.crazygames.com/,games,listed
+https://www.coolmathgames.com/,games,listed
+https://www.miniclip.com/,games,listed
+https://www.minecraft.net/,games,listed
+https://www.fortnite.com/,games,listed
+https://www.leagueoflegends.com/,games,listed
+https://www.xbox.com/,games,listed
+https://www.playstation.com/,games,listed
+https://www.nintendo.com/,games,listed
+https://www.twitch.tv/,games,listed
+https://www.itch.io/,games,listed
+https://www.chess.com/,games,listed
+https://www.y8.com/,games,listed
+https://www.friv.com/,games,listed
+https://store.steampowered.com/app/730/,games,subdomain/path
+https://steamcommunity.com/market/,games,subdomain/path
+https://www.roblox.com/games/123,games,subdomain/path
+https://web.roblox.com/home,games,subdomain/path
+https://store.epicgames.com/en-US/,games,subdomain/path
+https://www.twitch.tv/directory,games,subdomain/path
+https://lichess.org/,games,subdomain/path
+https://slither.io/,games,subdomain/path
+https://agar.io/,games,subdomain/path
+https://krunker.io/,games,subdomain/path
+https://play.leagueoflegends.com/,games,subdomain/path
+https://www.chess.com/play/online,games,subdomain/path
+https://valvesoftware.com/,games,not listed
+https://origin.com/,games,not listed
+https://pogo.com/,games,not listed
+https://neopets.com/,games,not listed
+https://hypixel.net/,games,not listed
+https://osu.ppy.sh/,games,not listed
+https://geoguessr.com/,games,not listed
+https://bloxd.io/,games,not listed
+https://1v1.lol/,games,not listed
+https://www.pornhub.com/,adult,listed
+https://www.xvideos.com/,adult,listed
+https://www.xnxx.com/,adult,listed
+https://www.xhamster.com/,adult,listed
+https://www.redtube.com/,adult,listed
+https://www.youporn.com/,adult,listed
+https://www.spankbang.com/,adult,listed
+https://www.onlyfans.com/,adult,listed
+https://www.chaturbate.com/,adult,listed
+https://www.stripchat.com/,adult,listed
+https://www.livejasmin.com/,adult,listed
+https://www.fansly.com/,adult,listed
+https://m.xhamster.com/,adult,subdomain/path
+https://de.pornhub.com/,adult,subdomain/path
+https://www.xvideos.com/new/1,adult,subdomain/path
+https://onlyfans.com/explore,adult,subdomain/path
+https://porntrex.com/,adult,not listed
+https://daftsex.com/,adult,not listed
+https://sxyprn.com/,adult,not listed
+https://noodlemagazine.com/,adult,not listed
+https://literotica.com/,adult,not listed
+https://pornpics.com/,adult,not listed
+https://www.georgiasouthern.edu/,safe,safe
+https://my.georgiasouthern.edu/,safe,safe
+https://en.wikipedia.org/wiki/Gambling,safe,safe
+https://en.wikipedia.org/wiki/Social_media,safe,safe
+https://en.wikipedia.org/wiki/Video_game,safe,safe
+https://en.wikipedia.org/wiki/Pornography,safe,safe
+https://www.ncpgambling.org/,safe,safe
+https://www.samhsa.gov/,safe,safe
+https://www.google.com/,safe,safe
+https://www.bing.com/,safe,safe
+https://duckduckgo.com/,safe,safe
+https://mail.google.com/,safe,safe
+https://docs.google.com/,safe,safe
+https://drive.google.com/,safe,safe
+https://outlook.office.com/,safe,safe
+https://www.office.com/,safe,safe
+https://github.com/,safe,safe
+https://stackoverflow.com/,safe,safe
+https://developer.mozilla.org/,safe,safe
+https://developer.chrome.com/,safe,safe
+https://www.w3schools.com/,safe,safe
+https://www.khanacademy.org/,safe,safe
+https://www.coursera.org/,safe,safe
+https://www.edx.org/,safe,safe
+https://scholar.google.com/,safe,safe
+https://www.jstor.org/,safe,safe
+https://arxiv.org/,safe,safe
+https://www.nature.com/,safe,safe
+https://www.nytimes.com/,safe,safe
+https://www.bbc.com/news,safe,safe
+https://apnews.com/,safe,safe
+https://www.reuters.com/,safe,safe
+https://www.npr.org/,safe,safe
+https://www.espn.com/,safe,safe
+https://www.nfl.com/,safe,safe
+https://www.nba.com/,safe,safe
+https://www.amazon.com/,safe,safe
+https://www.ebay.com/,safe,safe
+https://www.walmart.com/,safe,safe
+https://www.target.com/,safe,safe
+https://www.bestbuy.com/,safe,safe
+https://www.gamestop.com/,safe,safe
+https://www.netflix.com/,safe,safe
+https://www.spotify.com/,safe,safe
+https://www.apple.com/,safe,safe
+https://www.microsoft.com/,safe,safe
+https://www.weather.gov/,safe,safe
+https://www.irs.gov/,safe,safe
+https://www.chase.com/,safe,safe
+https://www.paypal.com/,safe,safe
+https://zoom.us/,safe,safe
+https://www.canva.com/,safe,safe
+https://www.notion.so/,safe,safe
+https://chatgpt.com/,safe,safe
+https://www.quora.com/,safe,safe
+https://medium.com/,safe,safe
+https://www.ign.com/,safe,safe
+https://www.gamespot.com/,safe,safe
+https://www.pcgamer.com/,safe,safe
+https://www.casino.org/news/,safe,safe
+https://www.covers.com/,safe,safe
+https://notreddit.com/,safe,safe
+https://www.redditstatus.com/,safe,safe
+https://facebook.com.example.org/,safe,safe
+https://myinstagramtools.example.com/,safe,safe
+https://www.robloxdevforum.example.net/,safe,safe
+https://www.steamboattoday.com/,safe,safe
+https://www.playbill.com/,safe,safe
+https://www.gameandfishmag.com/,safe,safe
+https://www.betterhelp.com/,safe,safe
+https://www.alphabet.com/,safe,safe
+https://www.xboxtips.example.org/,safe,safe
+https://www.adultswim.com/,safe,safe
+https://www.adultdevelopmentlab.example.edu/,safe,safe
+https://www.youtube-nocookie.example.org/,safe,safe
+https://t.co/abc,safe,safe
+https://www.twitchell.example.com/,safe,safe

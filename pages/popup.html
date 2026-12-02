@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BlockThisSource!</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>BlockThisSource!</h1>
+    <span id="status" class="pill">Loading</span>
+  </header>
+
+  <main>
+  <section class="current" aria-labelledby="current-label">
+    <p id="current-label" class="small muted">You're on</p>
+    <p id="current-site" class="site">—</p>
+    <button id="block-current" class="primary" disabled>Block this site</button>
+  </section>
+
+  <section aria-labelledby="cat-label">
+    <h2 id="cat-label" class="section-title">Categories</h2>
+    <div id="categories" class="rows"></div>
+  </section>
+
+  <section aria-labelledby="today-label">
+    <h2 id="today-label" class="section-title">Today</h2>
+    <p id="today" class="muted"></p>
+  </section>
+
+  </main>
+
+  <footer>
+    <button id="open-dashboard">Open dashboard</button>
+    <button id="start-strict" class="link">Start Strict Mode</button>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

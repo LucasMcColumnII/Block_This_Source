@@ -1,0 +1,7 @@
+0
+"{'custom_sites': 10, 'rules': 10, 'seconds': 1.9999970390927047e-07, 'error': 'rule limit exceeded'}"
+"{'custom_sites': 100, 'rules': 100, 'seconds': 4.999983502784744e-07, 'error': 'rule limit exceeded'}"
+"{'custom_sites': 500, 'rules': 500, 'seconds': 1.00000761449337e-07, 'error': 'rule limit exceeded'}"
+"{'custom_sites': 1000, 'rules': 1000, 'seconds': 1.9999970390927047e-07, 'error': 'rule limit exceeded'}"
+"{'custom_sites': 2500, 'rules': 2500, 'seconds': 3.0000046535860747e-07, 'error': 'rule limit exceeded'}"
+"{'custom_sites': 4000, 'rules': 4000, 'seconds': 3.0000046535860747e-07, 'error': 'rule limit exceeded'}"

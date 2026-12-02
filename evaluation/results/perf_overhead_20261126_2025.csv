@@ -1,0 +1,101 @@
+condition,url,run,ms
+without,https://en.wikipedia.org/wiki/Smartphone,0,340.0
+without,https://en.wikipedia.org/wiki/Smartphone,1,207.8
+without,https://en.wikipedia.org/wiki/Smartphone,2,201.8
+without,https://en.wikipedia.org/wiki/Smartphone,3,198.6
+without,https://en.wikipedia.org/wiki/Smartphone,4,198.9
+without,https://www.georgiasouthern.edu/,0,2030.0
+without,https://www.georgiasouthern.edu/,1,1493.2
+without,https://www.georgiasouthern.edu/,2,717.7
+without,https://www.georgiasouthern.edu/,3,738.9
+without,https://www.georgiasouthern.edu/,4,728.1
+without,https://developer.chrome.com/docs/extensions,0,2039.8
+without,https://developer.chrome.com/docs/extensions,1,1673.5
+without,https://developer.chrome.com/docs/extensions,2,483.7
+without,https://developer.chrome.com/docs/extensions,3,370.2
+without,https://developer.chrome.com/docs/extensions,4,348.0
+without,https://www.python.org/,0,260.6
+without,https://www.python.org/,1,136.3
+without,https://www.python.org/,2,119.7
+without,https://www.python.org/,3,120.8
+without,https://www.python.org/,4,122.5
+without,https://www.w3schools.com/js/,0,766.8
+without,https://www.w3schools.com/js/,1,353.3
+without,https://www.w3schools.com/js/,2,207.2
+without,https://www.w3schools.com/js/,3,205.2
+without,https://www.w3schools.com/js/,4,206.9
+without,https://github.com/,0,606.7
+without,https://github.com/,1,418.9
+without,https://github.com/,2,378.7
+without,https://github.com/,3,382.3
+without,https://github.com/,4,384.7
+without,https://www.nytimes.com/,0,478.4
+without,https://www.nytimes.com/,1,109.1
+without,https://www.nytimes.com/,2,93.8
+without,https://www.nytimes.com/,3,106.4
+without,https://www.nytimes.com/,4,165.5
+without,https://www.weather.gov/,0,514.2
+without,https://www.weather.gov/,1,214.5
+without,https://www.weather.gov/,2,111.1
+without,https://www.weather.gov/,3,118.5
+without,https://www.weather.gov/,4,159.8
+without,https://www.amazon.com/,0,177.7
+without,https://www.amazon.com/,1,72.2
+without,https://www.amazon.com/,2,28.6
+without,https://www.amazon.com/,3,31.3
+without,https://www.amazon.com/,4,30.2
+without,https://stackoverflow.com/,0,313.5
+without,https://stackoverflow.com/,1,207.4
+without,https://stackoverflow.com/,2,210.8
+without,https://stackoverflow.com/,3,219.9
+without,https://stackoverflow.com/,4,213.5
+with extension,https://en.wikipedia.org/wiki/Smartphone,0,321.4
+with extension,https://en.wikipedia.org/wiki/Smartphone,1,204.5
+with extension,https://en.wikipedia.org/wiki/Smartphone,2,197.5
+with extension,https://en.wikipedia.org/wiki/Smartphone,3,196.5
+with extension,https://en.wikipedia.org/wiki/Smartphone,4,198.2
+with extension,https://www.georgiasouthern.edu/,0,1979.2
+with extension,https://www.georgiasouthern.edu/,1,1515.5
+with extension,https://www.georgiasouthern.edu/,2,744.5
+with extension,https://www.georgiasouthern.edu/,3,766.4
+with extension,https://www.georgiasouthern.edu/,4,725.1
+with extension,https://developer.chrome.com/docs/extensions,0,1927.9
+with extension,https://developer.chrome.com/docs/extensions,1,526.4
+with extension,https://developer.chrome.com/docs/extensions,2,469.6
+with extension,https://developer.chrome.com/docs/extensions,3,457.5
+with extension,https://developer.chrome.com/docs/extensions,4,447.8
+with extension,https://www.python.org/,0,434.3
+with extension,https://www.python.org/,1,141.7
+with extension,https://www.python.org/,2,133.2
+with extension,https://www.python.org/,3,153.1
+with extension,https://www.python.org/,4,134.2
+with extension,https://www.w3schools.com/js/,0,1157.1
+with extension,https://www.w3schools.com/js/,1,493.4
+with extension,https://www.w3schools.com/js/,2,243.2
+with extension,https://www.w3schools.com/js/,3,211.2
+with extension,https://www.w3schools.com/js/,4,207.8
+with extension,https://github.com/,0,573.9
+with extension,https://github.com/,1,410.5
+with extension,https://github.com/,2,377.5
+with extension,https://github.com/,3,385.3
+with extension,https://github.com/,4,385.4
+with extension,https://www.nytimes.com/,0,425.5
+with extension,https://www.nytimes.com/,1,107.7
+with extension,https://www.nytimes.com/,2,116.9
+with extension,https://www.nytimes.com/,3,117.9
+with extension,https://www.nytimes.com/,4,105.0
+with extension,https://www.weather.gov/,0,781.3
+with extension,https://www.weather.gov/,1,235.3
+with extension,https://www.weather.gov/,2,185.5
+with extension,https://www.weather.gov/,3,149.0
+with extension,https://www.weather.gov/,4,149.6
+with extension,https://www.amazon.com/,0,162.5
+with extension,https://www.amazon.com/,1,75.9
+with extension,https://www.amazon.com/,2,37.7
+with extension,https://www.amazon.com/,3,32.0
+with extension,https://www.amazon.com/,4,32.4
+with extension,https://stackoverflow.com/,0,434.3
+with extension,https://stackoverflow.com/,1,198.2
+with extension,https://stackoverflow.com/,2,250.0
+with extension,https://stackoverflow.com/,3,240.1
+with extension,https://stackoverflow.com/,4,214.7

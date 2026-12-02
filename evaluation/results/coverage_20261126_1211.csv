@@ -1,0 +1,5 @@
+category,our_list_size,reference_size,reference_in_tranco,coverage@25,n@25,coverage@100,n@100,coverage@500,n@500
+social,9,3724,144,0.32,25,0.08,100,0.05555555555555555,144
+gambling,4,5186,452,0.08,25,0.02,100,0.004424778761061947,452
+games,4,20,20,0.15,20,0.15,20,0.15,20
+adult,9,64310,7597,0.16,25,0.05,100,0.012,500

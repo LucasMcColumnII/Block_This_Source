@@ -1,0 +1,15 @@
+body { width: 340px; }
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.9rem 1rem; background: var(--navy); color: #fff;
+}
+.top h1 { font-size: var(--t-m); }
+.top .pill { background: transparent; color: #dfe6ef; border-color: #3b5577; }
+.top .pill.strict { color: var(--gold); border-color: var(--gold); }
+section { padding: 0.9rem 1rem 0; }
+.current { padding-bottom: 0.2rem; }
+.site { font-size: var(--t-m); font-weight: 650; margin: 0.1rem 0 0.6rem; overflow-wrap: anywhere; }
+.current button { width: 100%; }
+.section-title { font-size: var(--t-xs); color: var(--muted); font-weight: 600; margin-bottom: 0.4rem; }
+.row { padding: 0.6rem 0.8rem; }
+footer { display: flex; justify-content: space-between; align-items: center; padding: 1rem; }

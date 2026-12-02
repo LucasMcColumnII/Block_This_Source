@@ -1,0 +1,15 @@
+case,expected,actual,passed
+Weekday window inside,True,True,True
+Weekday window at start,True,True,True
+Weekday window at end (exclusive),False,False,True
+Weekday window before start,False,False,True
+Weekday window on Saturday,False,False,True
+Weekday window on Sunday,False,False,True
+Overnight Friday late evening,True,True,True
+Overnight early Saturday,True,True,True
+Overnight Saturday at end (exclusive),False,False,True
+Overnight early Friday (belongs to Thursday),False,False,True
+Overnight Saturday late evening,False,False,True
+Every day at midnight,True,True,True
+Sunday-only window on Sunday,True,True,True
+Sunday-only window on Monday,False,False,True

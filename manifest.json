@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "BlockThisSource!",
+  "version": "0.1.0",
+  "description": "Category-based website blocker with schedules, daily limits, and Strict Mode.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "alarms",
+    "tabs",
+    "idle",
+    "notifications"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "pages/popup.html",
+    "default_title": "BlockThisSource!"
+  },
+  "options_page": "pages/dashboard.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["pages/blocked.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
