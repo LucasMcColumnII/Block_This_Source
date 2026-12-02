@@ -52,11 +52,12 @@ def compute_metrics(df: pd.DataFrame) -> pd.DataFrame:
     # FN: false negative
     # TN: true negative
 
-    # FIX 3: for each category, count TP / FP / FN / TN, then compute
-    #   precision = TP / (TP + FP)
-    #   recall    = TP / (TP + FN)
-    #   FPR       = FP / (FP + TN)
-    # Guard against division by zero.
+    # FIX 3: for each category, calculate the sum of TP / FP / FN / TN, then compute these metrics according to their equations
+    # Precision = TP / (TP + FP)
+    # Recall = TP / (TP + FN)
+    # FPR = FP / (FP + TN)
+    # Guarding against the division by zero was made using a helper function called detecting_division_by_zero_error, which aims to return float value
+    # of "nan" if the condition fails.
 
     category_rows = []
     for category in CATEGORIES:
@@ -77,12 +78,6 @@ def compute_metrics(df: pd.DataFrame) -> pd.DataFrame:
             "recall_calc": detecting_division_by_zero_error(true_positive, (true_positive + false_negative)),
             "FPR_calc": detecting_division_by_zero_error(false_positive, (false_positive + true_negative))
         })
-
-    #precision_calc = detecting_division_by_zero_error(true_positive, (true_positive + false_positive))
-    #recall_calc = detecting_division_by_zero_error(true_positive, (true_positive + false_negative))
-    #fpr_calc = detecting_division_by_zero_error(false_positive, (false_positive + true_negative))
-
-    #print(f"Precision: {precision_calc}, Recall: {recall_calc}, and FPR: {fpr_calc}")
 
     return pd.DataFrame(category_rows)
 
