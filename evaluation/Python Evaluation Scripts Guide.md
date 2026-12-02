@@ -5,11 +5,11 @@ participants needed. They replace the small usability test.
 
 | Script | Measures | Proposal outcome | Needs walkthrough steps | Runs today? |
 |---|---|---|---|---|
-| `1_bypass_resistance.py` | Block rate across URL variants; false positives | O1 (functional blocker), security | 1–4 | No |
-| `2_performance.py` | Browsing slowdown, redirect speed, rule rebuild time | O5 (functionality) | 1–4 | No |
-| `3_feature_correctness.py` | Schedules, Strict Mode, time tracking, daily limits | O3 (custom controls) | 6, 7 (8 for live tests) | No |
-| `4_accessibility.py` | WCAG violations on every screen, light and dark | O5 (accessibility) | none | **Yes** |
-| `5_list_coverage.py` | Share of popular category sites the lists cover | O1, RQ2 support | none | **Yes** |
+| `Bypass_resistance.py` | Block rate across URL variants; false positives | O1 (functional blocker), security | 1–4 | No |
+| `Performance.py` | Browsing slowdown, redirect speed, rule rebuild time | O5 (functionality) | 1–4 | No |
+| `Feature_correctness.py` | Schedules, Strict Mode, time tracking, daily limits | O3 (custom controls) | 6, 7 (8 for live tests) | No |
+| `Accessibility.py` | WCAG violations on every screen, light and dark | O5 (accessibility) | none | **Yes** |
+| `List_coverage.py` | Share of popular category sites the lists cover | O1, RQ2 support | none | **Yes** |
 
 The older `compute_metrics.py` (precision, recall, false-positive rate on your
 labeled URL set) is still your main detection-accuracy result, and
@@ -32,7 +32,9 @@ one-person self-study.
   Dictionaries, For Loops, Try Except; in its Pandas tutorial, DataFrames and
   Analyzing Data.
 
-## Setup (once)
+## How to Setup the Python Evaluation Scripts
+
+Execute the following commands, below, once
 
 ```
 cd evaluation
@@ -43,15 +45,6 @@ python -m playwright install chromium
 Always run scripts from inside the `evaluation` folder. The harness uses
 Playwright's own Chromium, not your installed Chrome, because recent Chrome
 versions refuse to load unpacked extensions from the command line.
-
-## Recommended order
-
-1. **`4_accessibility.py`**: one small TODO, runs now. A good first win.
-2. **`5_list_coverage.py`**: three short functions, runs now. `is_covered` is
-   the same rule you'll need in `compute_metrics.py`, so write it once and reuse it.
-3. After walkthrough Steps 1–4: **`1_bypass_resistance.py`**, then **`2_performance.py`**.
-4. After Steps 6–7: **`3_feature_correctness.py schedules strict`**.
-5. After Step 8: **`3_feature_correctness.py tracking limit`** (takes several minutes; opens a visible browser).
 
 ## Notes per script
 
@@ -91,19 +84,12 @@ running the other evaluations.
 
 ## Reporting template
 
-| Evaluation | Headline number | Where it comes from |
+| Evaluation | Headline number |
 |---|---|---|
-| Detection accuracy | Precision, recall, F1, false-positive rate | `compute_metrics.py` |
-| Bypass resistance | Overall block rate; false-positive rate on controls | Script 1 |
-| Performance | Load-time difference (ms, p-value); mean redirect time | Script 2 |
-| Feature correctness | Pass rate per feature; tracking error (%) | Script 3 |
-| Accessibility | Violations by impact; share of screens with zero | Script 4 |
-| List coverage | Coverage of the top 100 sites per category | Script 5 |
+| Detection accuracy | Precision, recall, F1, false-positive rate |
+| Bypass resistance | Overall block rate; false-positive rate on controls |
+| Performance | Load-time difference (ms, p-value); mean redirect time |
+| Feature correctness | Pass rate per feature; tracking error (%) |
+| Accessibility | Violations by impact; share of screens with zero |
+| List coverage | Coverage of the top 100 sites per category |
 
-## Limitations to state
-
-- No human participants: acceptability (RQ1) is argued from the literature
-  and design, not measured.
-- Results depend on the test sets you built; list how you built each one.
-- Performance numbers depend on your machine and network; report both.
-- Accessibility automation covers only part of WCAG.
